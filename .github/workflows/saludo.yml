@@ -8,13 +8,8 @@ jobs:
   saludar:
     runs-on: ubuntu-latest
     steps:
-      - name: Decir hola
-        run: echo "Hola, soy ${{ github.actor }}"
+      - name: Descargar el código
+        uses: actions/checkout@v4
 
-      - name: Información del cambio
-        run: |
-          echo "Repositorio: ${{ github.repository }}"
-          echo "Rama: ${{ github.ref_name }}"
-          echo "Commit: ${{ github.sha }}"
-          node --version
-          ls -la
+      - name: Ver los archivos
+        run: ls -la
