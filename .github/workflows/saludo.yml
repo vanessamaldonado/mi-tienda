@@ -1,0 +1,20 @@
+name: Saludo
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  saludar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Decir hola
+        run: echo "Hola, soy ${{ github.actor }}"
+
+      - name: Información del cambio
+        run: |
+          echo "Repositorio: ${{ github.repository }}"
+          echo "Rama: ${{ github.ref_name }}"
+          echo "Commit: ${{ github.sha }}"
+          node --version
+          ls -la
